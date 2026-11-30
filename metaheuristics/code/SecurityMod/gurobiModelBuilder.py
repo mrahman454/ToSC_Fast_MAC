@@ -662,8 +662,7 @@ class GurobiModelBuilder:
         )
         
         # Step 2: Add transition matrix XOR constraints in hatted space
-        # Fixed: use this transition's own matrix (the previous expression counted layers and picked
-        # another round's matrix); same fix as in PetitMacVariant/ and parallelizedCodes/.
+        # Use this transition's own matrix.
         transition_matrix = self.cipher.get_transition_matrix(trans_idx)
         self._add_transition_hatted(trans_idx, transition_matrix)
         # Fixed 2026-10-28: the hatted memory word output by this step IS the hatted memory word read by the next

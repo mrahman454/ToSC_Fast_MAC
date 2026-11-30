@@ -1,0 +1,90 @@
+{
+ "cpu": "AMD EPYC 7401 24-Core Processor (Zen 1)",
+ "compiler": "gcc 13.3.0",
+ "core": [
+  11,
+  59
+ ],
+ "pinned_cpu": 11,
+ "rounds": 1,
+ "warmup_rounds": 0,
+ "warmup_runs_per_size": false,
+ "rounds_redone": 0,
+ "sizes": [
+  1024,
+  16384,
+  262144
+ ],
+ "other_threads_busy_per_round": [
+  0.0
+ ],
+ "results": {
+  "LeMac": {
+   "1024": {
+    "mean": 0.30398,
+    "ci95": null,
+    "run_means": [
+     0.30398
+    ],
+    "n_values": 1000,
+    "median_all": 0.301,
+    "median_of_run_medians": 0.301
+   },
+   "16384": {
+    "mean": 0.09736,
+    "ci95": null,
+    "run_means": [
+     0.09736
+    ],
+    "n_values": 1000,
+    "median_all": 0.097,
+    "median_of_run_medians": 0.097
+   },
+   "262144": {
+    "mean": 0.08315,
+    "ci95": null,
+    "run_means": [
+     0.08315
+    ],
+    "n_values": 1000,
+    "median_all": 0.083,
+    "median_of_run_medians": 0.083
+   }
+  },
+  "LS-1": {
+   "1024": {
+    "mean": 0.35849,
+    "ci95": null,
+    "run_means": [
+     0.35849
+    ],
+    "n_values": 1000,
+    "median_all": 0.357,
+    "median_of_run_medians": 0.357
+   },
+   "16384": {
+    "mean": 0.09604,
+    "ci95": null,
+    "run_means": [
+     0.09604
+    ],
+    "n_values": 1000,
+    "median_all": 0.096,
+    "median_of_run_medians": 0.096
+   },
+   "262144": {
+    "mean": 0.08049,
+    "ci95": null,
+    "run_means": [
+     0.08049
+    ],
+    "n_values": 1000,
+    "median_all": 0.08,
+    "median_of_run_medians": 0.08
+   }
+  }
+ },
+ "time_utc": "2026-11-30T17:26:33Z",
+ "seconds": 11,
+ "note": "LS-1 on Zen 1 was measured with gen_mac.py --unroll 4 without --compact --inline (same main loop; LS-1.c here is built with them)"
+}

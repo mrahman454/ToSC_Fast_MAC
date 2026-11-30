@@ -1,6 +1,6 @@
-# Metaheuristic designs (comparison table)
+# Designs for the parameter sets of Jean and Nikolić and of Nikolić (Table 3)
 
-The 14 designs of the comparison table, found by the genetic algorithm with its local-search step. Each design has
+The 13 designs of Table 3, found by the genetic algorithm with its local-search step. Each design has
 its own folder, holding its cipher description and the trails behind its value. `run_milp.py` runs the MILP models
 on any of them.
 
@@ -51,7 +51,7 @@ kept. Options:
 | `--no-pdf` | write `.txt` and `.tex` only |
 
 There is no time limit on any solve. Timed with `--threads 20` over the default N: under 30 minutes per solve for
-s5_m1_r3_w3 to s8_m2_r3_w4, s9_m3_r4_w7 and s12_m3_r6_w6, except the collision of s6_m2_r3_w5 (about 2 hours).
+s5_m1_r3_w3_mix to s8_m2_r3_w4, s9_m3_r4_w7 and s12_m3_r6_w6, except the collision of s6_m2_r3_w5 (about 2 hours).
 
 ## Cipher description
 
@@ -95,7 +95,6 @@ open-end trail are both equal to the exact value (`designs.tsv`).
 
 | Design | s | m | r | w | Rate | Rounds per period | Exact value | N |
 |---|---|---|---|---|---|---|---|---|
-| s5_m1_r3_w3 | 5 | 1 | 3 | 3 | 3 | 1 round repeated | 31 | 11 |
 | s5_m1_r3_w3_mix | 5 | 1 | 3 | 3 | 3 | 4 different | 32 | 18 |
 | s6_m2_r3_w5 | 6 | 2 | 3 | 5 | 2.5 | 4 different | 23 | 10 |
 | s6_m2_r3_w6 | 6 | 2 | 3 | 6 | 3 | 4 different | 29 | 11 |
