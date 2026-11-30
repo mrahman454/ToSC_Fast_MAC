@@ -15,7 +15,9 @@ small_state/
     PetitMac_W.json, PetitMac_N.json        PetitMac with one transition matrix in both rounds (Table 4)
     PetitMac_Alg2_W.json, PetitMac_Alg2_N.json   PetitMac as the two rounds of Algorithm 2 (Section 3.1)
     (transition matrix: 6 x 6, rows V, R'_0..R'_4; columns M, R_0..R_4)
-  SS-2/SS-2_W20_lin_trail.*                 the collision of SS-2 over 20 rounds with linear incompatibility (27)
+  PetitMac/, SS-1/, SS-2/   the trails of Table 4, over 20 rounds with linear incompatibility:
+    <design>_W20_lin_open_trail.*           open trail
+    <design>_W20_lin_trail.*                collision
   benchmarking/            speed of SS-1 and SS-2 against PetitMac in the mode of PetitMac (Table 5; see its README)
 ```
 
@@ -73,4 +75,5 @@ Over 20 rounds, with linear incompatibility and the implied relations.
 | SS-1 | 22 | 25 | about 31 min / 6 min |
 | SS-2 | 14 | 27 | about 6 min / 20 min |
 
-The trail of the SS-2 collision (27) is in `SS-2/`. The other trails were not stored; `run_milp.py` writes them.
+The trails are in `PetitMac/`, `SS-1/` and `SS-2/` (`.txt` the trail byte by byte, `.tex` the TikZ figure, `.pdf` the
+compiled figure).
