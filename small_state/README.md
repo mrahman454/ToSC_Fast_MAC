@@ -73,5 +73,4 @@ Over 20 rounds, with linear incompatibility and the implied relations.
 | SS-1 | 22 | 25 | about 31 min / 6 min |
 | SS-2 | 14 | 27 | about 6 min / 20 min |
 
-
 The trail of the SS-2 collision (27) is in `SS-2/`. The other trails were not stored; `run_milp.py` writes them.
