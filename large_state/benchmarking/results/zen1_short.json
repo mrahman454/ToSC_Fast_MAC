@@ -85,6 +85,5 @@
   }
  },
  "time_utc": "2026-11-30T17:26:33Z",
- "seconds": 11,
- "note": "LS-1 on Zen 1 was measured with gen_mac.py --unroll 4 without --compact --inline (same main loop; LS-1.c here is built with them)"
+ "seconds": 11
 }

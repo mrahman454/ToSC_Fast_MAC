@@ -20,7 +20,8 @@ message difference enters after the AES call of the first one (the authors' rho 
   all        open and collision (default)
 --lin adds the linear-incompatibility constraints (Table 4 has them). The implied relations are on (Table 4);
 --no-implied turns them off. No time limit. Trails (.txt, .tex and, with lualatex or pdflatex, .pdf) go to
-DESIGN/rerun/ next to this script, or --outdir.
+DESIGN/rerun/ next to this script, or --outdir: DESIGN_W<R>[_lin]_open_trail.* (open trail), DESIGN_W<R>[_lin]_trail.*
+(collision), DESIGN_W<R>[_lin]_authors_trail.*.
 """
 import argparse
 import json
@@ -46,17 +47,22 @@ def load(design):
             for n in DESIGNS[design]]
 
 
-def compile_pdfs(outdir):
+def finish(outdir, src_prefix, stem, pdf):
+    """Move the trail written by the builder (outdir/trails/<src_prefix>_trail.*) to outdir/<stem>.*, compile the
+    PDF, and remove the builder's working folders (log/, trails/, results/, models/)."""
+    for ext in (".txt", ".tex"):
+        src = os.path.join(outdir, "trails", f"{src_prefix}_trail{ext}")
+        if os.path.exists(src):
+            shutil.move(src, os.path.join(outdir, stem + ext))
+    for d in ("log", "trails", "results", "models"):
+        shutil.rmtree(os.path.join(outdir, d), ignore_errors=True)
     eng = shutil.which("lualatex") or shutil.which("pdflatex")
-    if not eng:
-        return
-    for f in sorted(os.listdir(outdir)):
-        if f.endswith(".tex") and not os.path.exists(os.path.join(outdir, f[:-4] + ".pdf")):
-            subprocess.run([eng, "-interaction=nonstopmode", f], cwd=outdir, stdout=subprocess.DEVNULL,
-                           stderr=subprocess.DEVNULL, timeout=900)
-    for f in os.listdir(outdir):
-        if f.endswith((".aux", ".log")) and not f.startswith(("gurobi", "model")):
-            os.remove(os.path.join(outdir, f))
+    if pdf and eng and os.path.exists(os.path.join(outdir, stem + ".tex")):
+        subprocess.run([eng, "-interaction=nonstopmode", stem + ".tex"], cwd=outdir, stdout=subprocess.DEVNULL,
+                       stderr=subprocess.DEVNULL, timeout=1800)
+        for ext in (".aux", ".log"):
+            if os.path.exists(os.path.join(outdir, stem + ext)):
+                os.remove(os.path.join(outdir, stem + ext))
 
 
 def main():
@@ -71,7 +77,7 @@ def main():
     ap.add_argument("--no-pdf", action="store_true")
     a = ap.parse_args()
 
-    config.GurobiTrailOutputLogPrinting = False
+    config.GurobiTrailOutputLogPrinting = True       # needed for the trail files
     config.ImpliedRelations = not a.no_implied
     rs, gen, steps = load(a.design), Gen(1, 1, 5), a.rounds + 1
     outdir = os.path.abspath(a.outdir or os.path.join(HERE, a.design, "rerun"))
@@ -83,13 +89,15 @@ def main():
     for measure in (["open", "collision"] if a.measure == "all" else [a.measure]):
         t0 = time.time()
         if measure == "open":
-            v, _, b = trail_solve(gen, rs, steps, a.threads, linear_incompatibility=a.lin, output_dir=outdir,
-                                  file_prefix=f"{tag}_open", write_trail_files=True, keep_best=True)
+            v, ph, b = trail_solve(gen, rs, steps, a.threads, linear_incompatibility=a.lin, output_dir=outdir,
+                                   file_prefix=f"{tag}_open", write_trail_files=True, keep_best=True)
             b.dispose()
+            finish(outdir, f"{tag}_open_phase{ph}", f"{tag}_open_trail", not a.no_pdf)
         elif measure == "collision":
             v, b = strict_solve(gen, rs, steps, a.threads, linear_incompatibility=a.lin, output_dir=outdir,
                                 file_prefix=f"{tag}_collision", write_trail_files=True)
             b.dispose()
+            finish(outdir, f"{tag}_collision", f"{tag}_trail", not a.no_pdf)
             v = "no collision" if v == NO_COLLISION else v
         else:
             b = AuthorsModel(gen.build_cipher_from_round_specs(tile_round_specs(rs, steps)), active_input="messages",
@@ -98,9 +106,8 @@ def main():
                                     write_trail_files=True)
             v = int(round(res["objective"])) if res["status"] == GRB.OPTIMAL else f"status {res['status']}"
             b.dispose()
+            finish(outdir, f"{tag}_authors", f"{tag}_authors_trail", not a.no_pdf)
         print(f"  {measure}: {v} active S-boxes ({time.time() - t0:.0f} s)", flush=True)
-    if not a.no_pdf:
-        compile_pdfs(outdir)
 
 
 if __name__ == "__main__":

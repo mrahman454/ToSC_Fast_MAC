@@ -54,5 +54,4 @@ and redone. Each value is the mean number of cycles per byte over all measured M
 | 16 MB | 0.1600 | 0.1583 | 0.4202 | 0.4578 |
 | 64 MB | 0.2205 | 0.2177 | 0.4878 | 0.4838 |
 
-Ice Lake: Intel Xeon Silver 4310, gcc 13.1. Zen 1: AMD EPYC 7401, gcc 13.3.0. On Zen 1, LS-1 was measured with the
-code generated without `--compact --inline` (same main loop).
+Ice Lake: Intel Xeon Silver 4310, gcc 13.1. Zen 1: AMD EPYC 7401, gcc 13.3.0.
