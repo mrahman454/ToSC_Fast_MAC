@@ -1,0 +1,96 @@
+# Cipher description: the design of Remark 2 of the paper (s = 5, m = 1, r = 3, w = 3), four different rounds
+# A, B, C, D (in this order), found by the genetic algorithm for the parameter set (5, 1, 3, 3).
+# Open trails over 8 rounds, without linear incompatibility: each round repeated alone 6, 13, 7, 11; the cycle ABCD
+# started at A, B, C, D: 24, 28, 15, 20, so 15 at its weakest start (run_remark2.py).
+Design: remark2_s5_m1_r3_w3
+Parameters: s=5 m=1 r=3 w=3
+Rounds: 8
+
+LAYER 1: LINEAR
+----------------------------------------
+0 0 1 0 0
+0 1 0 0 1
+1 0 0 1 0
+0 0 0 0 1
+1 1 0 0 0
+
+LAYER 2: NONLINEAR
+----------------------------------------
+Pattern: 1 0 1 0 1
+
+Transition matrix:
+1 0 0 0
+0 1 0 1
+0 1 0 0
+0 0 0 1
+1 1 0 0
+0 0 1 0
+0 1 1 0
+0 0 0 1
+
+LAYER 3: LINEAR
+----------------------------------------
+0 1 0 1 0
+0 0 0 1 1
+1 0 0 0 0
+0 0 1 1 0
+0 0 0 1 0
+
+LAYER 4: NONLINEAR
+----------------------------------------
+Pattern: 0 0 1 1 1
+
+Transition matrix:
+1 0 0 0
+0 1 1 0
+0 0 0 1
+1 1 0 0
+0 1 0 0
+0 0 1 0
+0 1 1 0
+0 0 0 1
+
+LAYER 5: LINEAR
+----------------------------------------
+1 0 0 0 0
+0 1 0 1 0
+1 0 0 0 1
+1 1 0 0 0
+1 0 1 0 0
+
+LAYER 6: NONLINEAR
+----------------------------------------
+Pattern: 1 0 1 0 1
+
+Transition matrix:
+1 0 0 0
+0 0 0 1
+0 1 0 0
+0 1 1 0
+0 0 1 1
+0 0 1 0
+0 1 1 0
+0 0 0 1
+
+LAYER 7: LINEAR
+----------------------------------------
+1 1 0 0 0
+0 1 0 1 0
+1 0 1 0 0
+0 0 1 0 0
+0 0 0 1 1
+
+LAYER 8: NONLINEAR
+----------------------------------------
+Pattern: 1 0 0 1 1
+
+Transition matrix:
+1 0 0 0
+0 1 1 0
+0 1 1 0
+0 0 0 1
+0 1 0 0
+0 0 1 0
+0 1 1 0
+1 0 0 1
+

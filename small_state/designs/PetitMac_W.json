@@ -1,0 +1,1 @@
+{"round_spec": {"round_type": "with_msg", "linear_matrix": [[1]], "nonlinear_pattern": [1], "transition_matrix": [[1, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 1, 0], [0, 0, 1, 0, 0, 0], [0, 1, 0, 0, 0, 0], [1, 0, 1, 1, 0, 0]]}}

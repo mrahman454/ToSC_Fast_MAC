@@ -5,7 +5,7 @@ The mode is PetitMac's (LeMac paper, Algorithm 2; the authors' petitmac.c), unch
   message || 0x01 || 0* to a multiple of 16 bytes; per 16-byte block two rounds, in the given order (one with the
   message, one without); no message-free rounds at the end; tag = AES_k3(N ^ AES_k2(N) ^ A10(X) ^ sum_j A10(R_j)),
   A10 = 10 x A(x ^ Kfinal_i) with Kfinal_0.. for X and Kfinal_{j+1}.. for R_j (rolling, as in Algorithm 2).
-Each round (the pipeline's semantics, PetitMacVariant/SecurityMod/gurobiModelBuilder.py):
+Each round (the semantics of the model, ../code/SecurityMod/gurobiModelBuilder.py):
   V = T[0] . (M, R);  R' = T[1:6] . (M, R)  (old R);  X' = AESENC(X, V)  (linear layer [1], pattern [1]).
 Transition matrix layout: 6 x 6, rows V, R'_0..R'_4; columns M, R_0..R_4 (PetitMacRoundMILP's TRANS_WITH_MSG).
 Same C interface as petitmac.c (context, petitmac_init, petitmac_MAC), so the authors' bench.c runs it unchanged.
